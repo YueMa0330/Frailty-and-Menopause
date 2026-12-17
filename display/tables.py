@@ -1,0 +1,524 @@
+"""Build 21 display tables from model estimates and baseline summaries."""
+
+import json, csv
+from paths import INPUT, OUTPUT, ARCHIVE
+
+
+def load(f):
+    base = ARCHIVE if f.startswith("reconciled/") else INPUT
+    with (base / f).open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def js(f):
+    return json.loads((ARCHIVE / f).read_text(encoding="utf-8-sig"))
+
+
+def n(x):
+    return f"{int(float(x)):,}"
+
+
+def val(x, d=2):
+    return f"{float(x):.{d}f}".replace("-", "−")
+
+
+def ci(r, k, l="ci_low", u="ci_high", d=2):
+    return f"{val(r[k], d)} ({val(r[l], d)} to {val(r[u], d)})"
+
+
+def p(x):
+    return "<0.001" if float(x) < 0.001 else val(x, 3)
+
+
+def key(r):
+    return r["cohort"], r["pattern"]
+
+
+def jo(r):
+    return r["cohort"], r["outcome"], r.get("scenario")
+
+
+def jhr(r):
+    return ci(r, "HR", "CI_low", "CI_high")
+
+
+def reri(r, d=3):
+    return ci(r, "RERI_HR_scale", "RERI_CI_low", "RERI_CI_high", d)
+
+
+def age(r):
+    return [
+        "<45" if r["group"].startswith("Early") else "≥45",
+        "Higher" if "High" in r["group"] else "Lower",
+    ]
+
+
+def out(r):
+    return "CVD" if r["outcome"] == "incident_CVD" else "Death"
+
+
+def order(r):
+    return (out(r), ["HRS", "ELSA", "CHARLS"].index(r["cohort"]))
+
+
+def counts(r):
+    return n(r["n"]) + "/" + n(r["events"])
+
+
+T = {t["id"]: t for t in js("table_layout.json")}
+for key_id in ["1", "S1"]:
+    T[key_id]["rows"] = js("descriptive_" + key_id + ".json")
+
+# Align all six-cohort models by cohort and outcome before formatting.
+cohorts = ["HRS", "ELSA", "CHARLS", "SHARE", "KLoSA", "MHAS"]
+
+
+def by_outcome(name):
+    rows = load("fi/" + name + ".csv")
+    indexed = {(r["cohort"], r["outcome"]): r for r in rows}
+    assert len(indexed) == len(rows)
+    return indexed
+
+
+def ratio(r):
+    return ci(r, "HR", "CI_low", "CI_high")
+
+
+continuous = by_outcome("continuous_fi_attained_age")
+binary = by_outcome("binary_median_reproduction")
+observed = by_outcome("baseline_observed_sensitivity")
+sensitivity = [
+    by_outcome("continuous_fi_" + name)
+    for name in ["stepwise_ses", "noncmd_sensitivity", "landmark_sensitivity"]
+]
+auc = by_outcome("S3b")
+concordance = by_outcome("S3b_cindex")
+clusters = {row["cohort"]: row for row in load("diagnostics/S3a.csv")}
+for c in cohorts:
+    r = clusters[c]
+    T["S3a"]["rows"].append(
+        [
+            c,
+            n(r["n"]),
+            n(r["high_n"]) + " (" + val(r["high_pct"], 1) + ")",
+            val(r["silhouette"], 3),
+            val(r["bootstrap_ari"], 3) + " (" + val(r["bootstrap_ari_sd"], 3) + ")",
+            r["gbtm_k"],
+            val(r["gbtm_ari"], 3),
+            val(r["dip"], 4),
+            p(r["dip_pvalue"]),
+        ]
+    )
+    for outcome, label in [
+        ("cvd", "CVD"),
+        ("stroke", "Stroke"),
+        ("diabetes", "Diabetes"),
+    ]:
+        k = c, outcome
+        r, b, z = continuous[k], binary[k], observed[k]
+        assert (
+            r["n"] == b["n_risk"] == z["original_n"]
+            and r["events"] == b["events"] == z["original_events"]
+        )
+        T["2"]["rows"].append([c, label, n(r["n"]), n(r["events"]), ratio(r), ratio(b)])
+        row = [c, label]
+        for fit in sensitivity:
+            row.extend([counts(fit[k]), ratio(fit[k])])
+        T["S2a"]["rows"].append(row)
+        T["S2b"]["rows"].append(
+            [
+                c,
+                label,
+                n(z["original_n"]),
+                n(z["baseline_any_missing"]),
+                n(z["n"]),
+                n(z["events"]),
+                ratio(z),
+            ]
+        )
+        if outcome != "stroke":
+            a, h = auc[k], concordance[k]
+            assert (
+                a["n"] == h["n"] == r["n"] and a["events"] == h["events"] == r["events"]
+            )
+            T["S3b"]["rows"].append(
+                [
+                    c,
+                    label,
+                    n(a["n"]),
+                    n(a["events"]),
+                    *[
+                        val(t[f], 4)
+                        for t, fields in [
+                            (a, ["auc_continuous", "auc_median", "delta"]),
+                            (h, ["c_continuous", "c_median", "delta"]),
+                        ]
+                        for f in fields
+                    ],
+                ]
+            )
+co = ["HRS", "ELSA", "CHARLS"]
+flow = load("link/flow.csv")
+gee = {
+    r["cohort"]: r
+    for r in load("trajectory/trajectory_gee_counts.csv")
+    if r["sample"] == "all"
+}
+for k, r in enumerate(flow):
+    c = r["cohort"]
+    assert co[k] == c
+    for i, value in enumerate(
+        [
+            n(r["broad"]),
+            val(r["mean"]) + " (" + val(r["sd"]) + ")",
+            n(r["early"])
+            + " ("
+            + val(100 * int(r["early"]) / int(r["broad"]), 1)
+            + ")",
+        ]
+    ):
+        T["1"]["rows"][17 + i][k + 1] = value
+    row = T["S1"]["rows"][k]
+    row[6:] = [n(r[z]) for z in ("linked", "prior", "missedu", "miss_smoke")] + [
+        n(gee[c]["n_women"])
+    ]
+T["3"]["rows"] = []
+for term, desc, scale in [
+    ("meno_c", "FI difference at age 60", -10),
+    ("age_x_meno", "Change in difference per decade of age", -100),
+]:
+    for r in load("trajectory/trajectory_gee_coefficients.csv"):
+        if r["sample"] != "all" or r["term"] != term:
+            continue
+        b, l, h = [
+            val(scale * float(r[k]), 4) for k in ("estimate", "ci_high", "ci_low")
+        ]
+        T["3"]["rows"].append(
+            [r["cohort"], desc, n(r["n_women"]), f"{b} ({l} to {h})", p(r["p_value"])]
+        )
+for r in load("link/membership.csv"):
+    T["3"]["rows"].append(
+        [
+            r["cohort"],
+            "OR for mixture group " + r["group"] + " vs 1",
+            n(r["cc_n"]),
+            ci(r, "cc_OR", "cc_lo", "cc_hi"),
+            p(r["cc_p"]),
+        ]
+    )
+T["4a"]["rows"] = []
+for r in sorted(load("rmst/joint_hr.csv"), key=order):
+    ref = r["group"] == "Normal+LowFI"
+    T["4a"]["rows"].append(
+        [
+            r["cohort"],
+            out(r),
+            *age(r),
+            n(r["n"]),
+            n(r["events"]),
+            "1.00 (ref.)" if ref else jhr(r),
+            "—" if ref else p(r["P_vs_reference"]),
+        ]
+    )
+T["4b"]["rows"] = [
+    [
+        r["cohort"],
+        out(r),
+        n(r["n"]),
+        n(r["events"]),
+        reri(r),
+        ci(r, "AP_RERI_over_HR11", "AP_CI_low", "AP_CI_high", 3),
+        p(r["multiplicative_interaction_P"]),
+    ]
+    for r in sorted(load("rmst/interaction.csv"), key=order)
+]
+T["5"]["rows"] = []
+for r in load("rmst/rmst.csv"):
+    short = (
+        "Reference"
+        if r["group"] == "Normal+LowFI"
+        else ci(r, "YLL_vs_NormalLowFI_years", "YLL_CI_low", "YLL_CI_high")
+    )
+    T["5"]["rows"].append(
+        [
+            r["cohort"],
+            *age(r),
+            n(r["n"]),
+            n(r["deaths"]),
+            ci(r, "RMST_years", "RMST_CI_low", "RMST_CI_high"),
+            short,
+        ]
+    )
+
+
+def adj(i, source, sens, term):
+    d = {key(r): r for r in load("pattern/" + sens + ".csv")}
+    rows = []
+    for r in load("pattern/" + source + ".csv"):
+        a = d[key(r)]
+        assert (
+            abs(float(r[term]) - float(a["adj_estimate"])) < 1e-10
+            and r["n"] == a["cc_n"]
+        )
+        x = (
+            [n(r["n"]), n(r["n_ref"])]
+            if i == "6a"
+            else [
+                n(r["n"]) + "/" + n(r["deaths"]),
+                n(r["n_ref"]) + "/" + n(r["deaths_ref"]),
+            ]
+        )
+        rows.append(
+            [
+                *key(r),
+                *x,
+                ci(a, "cc_estimate", "cc_ci_low", "cc_ci_high"),
+                ci(r, term),
+                p(r["p_value"]),
+            ]
+        )
+    T[i]["rows"] = rows
+
+
+adj("6a", "table6a", "table6a_sensitivity", "OR")
+T["6b"]["rows"] = []
+for r in load("psurv/table6b.csv"):
+    x = [
+        r["cohort"],
+        r["pattern"].replace("NoCMD", "No CMD"),
+        n(r["n"]),
+        n(r["deaths"]),
+    ]
+    for k in ["rmst85", "yll85", "rmst100", "yll100"]:
+        x.append(
+            "Reference"
+            if k.startswith("yll") and r["pattern"] == "NoCMD"
+            else ci(r, k, k + "_lo", k + "_hi")
+        )
+    T["6b"]["rows"].append(x)
+T["S4"]["rows"] = []
+for r in load("diagnostics/S4.csv"):
+    T["S4"]["rows"].append(
+        [
+            r["cohort"],
+            {"cvd": "CVD", "stroke": "Stroke", "diabetes": "Diabetes"}[r["outcome"]],
+            "Interview" if r["scheme"][0] == "A" else "Extended",
+            counts(r) + "/" + n(r["competing_deaths"]),
+            val(100 * float(r["cif_low_9y"]), 1),
+            val(100 * float(r["cif_high_9y"]), 1),
+            ci(r, "cox_hr", "cox_ci_low", "cox_ci_high"),
+            ci(r, "fg_shr", "fg_ci_low", "fg_ci_high"),
+        ]
+    )
+adj("S5", "pattern_hr", "tableS5_timing", "hr")
+cat = load("cvd/categorical.csv")
+
+
+def catrows(scenario, full=False):
+    d = {}
+    for r in cat:
+        if r["scenario"] != scenario or (full and r["sample"] != "all"):
+            continue
+        k = (
+            r["cohort"],
+            {"cvd": "CVD", "stroke": "Stroke", "diabetes": "Diabetes"}[r["outcome"]],
+            "Full sample" if r["sample"] == "all" else "Restricted",
+        )
+        d.setdefault(k, [*k, n(r["n_women"]), n(r["n_events"]), "", ""])[
+            5 + int(r["contrast"] == "late_>=55")
+        ] = ci(r, "hr")
+    assert all(all(z) for z in d.values())
+    return list(d.values())
+
+
+T["S6"]["rows"] = catrows("first_report")
+T["S7"]["rows"] = []
+di = {jo(r): r for r in load("rmst/sensitivity_hr.csv") if r["group"] == "Early+HighFI"}
+names = dict(
+    wealth="Wealth rank",
+    wealth_complete="Observed wealth",
+    missing_smoking_as_0="Assume never",
+    missing_smoking_as_1="Assume ever",
+    complete_baseline_CVD="Complete CVD",
+)
+for r in sorted(load("rmst/sensitivity_interaction.csv"), key=order):
+    if r["scenario"] not in names or (
+        r["scenario"] == "complete_baseline_CVD" and r["cohort"] != "CHARLS"
+    ):
+        continue
+    T["S7"]["rows"].append(
+        [
+            r["cohort"],
+            out(r),
+            names[r["scenario"]],
+            counts(r),
+            jhr(di[jo(r)]),
+            reri(r, 2),
+            p(r["multiplicative_interaction_P"]),
+        ]
+    )
+    if r["scenario"] == "wealth":
+        assert float(r["RERI_CI_low"]) < 0 < float(r["RERI_CI_high"])
+for row, k, dig in zip(
+    T["S8"]["rows"],
+    [
+        "a_FI_per_10y_earlier",
+        "b_logHR_per_FI_unit",
+        "ab_logHR",
+        "HR_earlier_without_FI",
+        "HR_earlier_with_FI",
+        "HR_per_010_FI",
+    ],
+    [4, 3, 4, 2, 2, 2],
+    strict=True,
+):
+    row[1:] = [
+        ci(r, k, k + "_CI_low", k + "_CI_high", dig)
+        for r in load("rmst/exploratory_path.csv")
+    ]
+rows = []
+for c in ["HRS", "CHARLS"]:
+    for name, src in [
+        ("First, age-specific", "rmst/rmst"),
+        ("First, fixed", "rmst/rmst_report_fixed"),
+        ("First, no birth year", "rmst/rmst_report_reduced"),
+        ("First, KM", "rmst/km_report"),
+        ("Reconciled, age-specific", "reconciled/rmst/rmst"),
+        ("Reconciled, fixed", "reconciled/rmst/rmst_report_fixed"),
+        ("Reconciled, months", "reconciled/estimates"),
+    ]:
+        if c == "CHARLS" and "months" in name:
+            continue
+        rr = [
+            r
+            for r in load(src + ".csv")
+            if r.get("cohort", "HRS") == c
+            and r.get("scenario", "report_month") == "report_month"
+            and r.get("birth_adjustment", "True") == "True"
+        ]
+        assert len(rr) == 4
+        if "months" in name:
+            x = [
+                counts(rr[0]),
+                val(rr[0]["RMST"]),
+                *[val(r["difference"]) for r in rr[1:]],
+            ]
+        else:
+            x = [
+                n(sum(int(r["n"]) for r in rr))
+                + "/"
+                + n(sum(int(r["deaths"]) for r in rr))
+            ]
+            for j, r in enumerate(rr):
+                k, stem = (
+                    ("YLL_vs_NormalLowFI_years", "YLL") if j else ("RMST_years", "RMST")
+                )
+                x.append(
+                    ci(r, k, stem + "_CI_low", stem + "_CI_high")
+                    if r["RMST_CI_low"]
+                    else val(r[k])
+                )
+        rows.append([c, name, *x])
+T["S9"]["rows"] = rows
+rows = []
+for c in co:
+    for model, src, sce in [
+        ("First", "rmst/", None),
+        ("Reconciled", "reconciled/cvd/", "post_report"),
+        ("Age check", "rmst/sensitivity_", "age_check"),
+        ("Report check", "rmst/sensitivity_", "report_age_check"),
+    ]:
+        if model == "Report check" and c != "HRS":
+            continue
+
+        def choose(file):
+            return [
+                r
+                for r in load(
+                    (src + file + ".csv").replace(
+                        "sensitivity_joint_hr", "sensitivity_hr"
+                    )
+                )
+                if r["cohort"] == c
+                and r["outcome"] == "incident_CVD"
+                and r.get("scenario") == sce
+            ]
+
+        h = choose("joint_hr")
+        (x,) = choose("interaction")
+        assert len(h) == 4
+        rows.append(
+            [
+                c,
+                model,
+                counts(x),
+                *[jhr(r) for r in h[1:]],
+                p(x["multiplicative_interaction_P"]),
+            ]
+        )
+T["S10"]["rows"] = rows
+rows = []
+for c in ["HRS", "CHARLS"]:
+    for lab, folder in [("First", ""), ("Reconciled", "reconciled/")]:
+
+        def find(src, pattern):
+            return next(
+                r for r in load(folder + src + ".csv") if key(r) == (c, pattern)
+            )
+
+        pattern = "CVD+HTN+DM"
+        o = find("pattern/table6a", pattern)
+        h = find("pattern/pattern_hr", pattern)
+        ref = find("psurv/table6b", "NoCMD")
+        z = find("psurv/table6b", pattern)
+        for title, u, count, estimate in [
+            ("Prevalence OR", o, n(o["n"]) + "/" + n(o["n_ref"]), ci(o, "OR")),
+            ("Mortality HR", h, n(h["n"]) + "/" + n(h["n_ref"]), ci(h, "hr")),
+            (
+                "RMST, no CMD",
+                ref,
+                n(ref["n"]),
+                ci(ref, "rmst85", "rmst85_lo", "rmst85_hi"),
+            ),
+            (
+                "RMST, all three",
+                z,
+                n(z["n"]),
+                ci(z, "rmst85", "rmst85_lo", "rmst85_hi"),
+            ),
+            (
+                "Shortfall to 85",
+                z,
+                n(z["n"]) + "/" + n(ref["n"]),
+                ci(z, "yll85", "yll85_lo", "yll85_hi"),
+            ),
+            (
+                "Shortfall to 100",
+                z,
+                n(z["n"]) + "/" + n(ref["n"]),
+                ci(z, "yll100", "yll100_lo", "yll100_hi"),
+            ),
+        ]:
+            rows.append([c, lab, title, count, estimate])
+rows = [
+    left[:1] + left[2:] + right[3:]
+    for i in [0, 12]
+    for left, right in zip(rows[i : i + 6], rows[i + 6 : i + 12])
+]
+T["S11"]["rows"] = rows
+folder = OUTPUT / "tables"
+folder.mkdir(parents=True, exist_ok=True)
+for t in T.values():
+    assert t["rows"] and all(len(x) == len(t["header"]) for x in t["rows"])
+    with (folder / ("Table_" + t["id"] + ".csv")).open(
+        "w", newline="", encoding="utf-8-sig"
+    ) as stream:
+        csv.writer(stream).writerows([t["header"]] + t["rows"])
+(folder / "captions.md").write_text(
+    "\n\n".join(
+        "## Table " + t["id"] + ". " + t["title"] + "\n\n" + t["note"]
+        for t in T.values()
+    )
+    + "\n",
+    encoding="utf-8",
+)
