@@ -1,4 +1,4 @@
-# Baseline frailty, age at menopause, and cardiometabolic outcomes among women in six ageing cohorts
+# Continuous frailty outperforms cut-offs for cardiometabolic risk across menopause ages
 
 **Analysis code · Version 1.0.0 · Yue Ma**
 
