@@ -1,0 +1,353 @@
+[
+  {
+    "id": "1",
+    "title": "Baseline characteristics and reproductive history",
+    "header": [
+      "Characteristic",
+      "HRS (n = 20,425)",
+      "ELSA (n = 10,641)",
+      "CHARLS (n = 13,047)",
+      "SHARE (n = 75,404)",
+      "KLoSA (n = 5,212)",
+      "MHAS (n = 12,148)"
+    ],
+    "rows": [],
+    "note": "Values are means (SD) or counts (%) unless indicated. Percentages use the full cohort denominator unless otherwise stated. Missing responses can leave totals below 100%. Economic tertiles reflect wealth or income within each cohort. Harmonised socioeconomic measures can summarise several waves. Smoking is reported as n/N (%) among respondents at the baseline FI wave. Reproductive history summaries use the broader samples with a first usable report of menopause at ages 30–60, regardless of later agreement. Dashes indicate unavailable measures. Six HRS women and one CHARLS woman in the reproductive samples had fewer than 10 assessed FI items at every visit and could not enter the linked sample in Supplementary Table S1."
+  },
+  {
+    "id": "2",
+    "title": "Baseline frailty and first recorded cardiometabolic outcomes",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Women, n",
+      "Events, n",
+      "HR per 0.10 higher FI (95% CI)",
+      "HR for higher vs lower FI (95% CI)"
+    ],
+    "rows": [],
+    "note": "Both models used the same women and events for each outcome. Continuous frailty index (FI) models used attained age with delayed entry. Median-split models used time since baseline and adjusted for baseline age bands. Higher FI means above the cohort median. Cardiovascular disease (CVD) includes heart disease or stroke. MHAS wave 3 lacked a heart disease field, limiting CVD ascertainment. HR denotes hazard ratio and CI confidence interval."
+  },
+  {
+    "id": "3",
+    "title": "Age at menopause and longitudinal frailty",
+    "header": [
+      "Cohort",
+      "Contrast per 10 years earlier menopause",
+      "Women, n",
+      "Estimate (95% CI)",
+      "P"
+    ],
+    "rows": [],
+    "note": "Generalised estimating equations used eligible frailty index (FI) visits from the wave of the first qualifying menopause report onwards. Models included age, age squared, birth year, education and ever smoking at the first FI assessment. Of the women included, 1,056 in HRS, 559 in ELSA and 435 in CHARLS contributed only one visit. Separate retrospective logistic models in the wider sample compared each final-visit mixture assignment with group 1, ordered by fitted baseline mean FI. Odds ratios (ORs) were adjusted for education and excluded women with missing education. Each denominator includes both groups in the comparison."
+  },
+  {
+    "id": "4a",
+    "title": "First recorded cardiovascular disease and all-cause mortality by age at menopause and frailty",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Menopause age, years",
+      "FI",
+      "Women, n",
+      "Events, n",
+      "HR (95% CI)",
+      "P"
+    ],
+    "rows": [],
+    "note": "For both outcomes, entry was the later of the first frailty index (FI) assessment and the first qualifying menopause report. The CVD analysis excluded reports through the entry wave. Models used attained age as the time scale and adjusted for birth year, education and ever smoking at the first FI assessment. Menopause at ages 35–60 had to precede the first FI assessment. Higher FI denotes a value above the median in the linked cohort sample. Counts are specific to each group. HR denotes hazard ratio; dashes mark reference groups."
+  },
+  {
+    "id": "4b",
+    "title": "Interaction between early menopause and higher frailty",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Women, n",
+      "Events, n",
+      "RERI (95% CI)",
+      "AP (95% CI)",
+      "Multiplicative P"
+    ],
+    "rows": [],
+    "note": "Contrasts use the adjusted models in Table 4a. The relative excess risk due to interaction (RERI) is the joint hazard ratio minus the two single-exposure hazard ratios plus one. The attributable proportion (AP) is RERI divided by the joint hazard ratio. Both intervals were calculated by the delta method using the full coefficient covariance matrix. The two-sided Wald test assesses multiplicative interaction. CVD denotes cardiovascular disease."
+  },
+  {
+    "id": "5",
+    "title": "Restricted mean survival from age 60 to 85 by age at menopause and baseline frailty",
+    "header": [
+      "Cohort",
+      "Menopause age, years",
+      "FI",
+      "Women, n",
+      "Deaths, n",
+      "RMST, years (95% CI)",
+      "Shortfall, years (95% CI)"
+    ],
+    "rows": [],
+    "note": "Restricted mean survival time (RMST) is conditional on survival to age 60. We used the mortality models and samples in Table 4a, averaging the birth-year hazard multiplier over women at risk at each event age and survival over each cohort’s joint distribution of education and smoking. The same distributions were used for all four groups. Counts cover the full mortality analysis. Shortfalls equal the reference RMST minus the group RMST, calculated before rounding. Percentile intervals use 1,000 participant bootstrap samples with fixed frailty index (FI) thresholds. These estimates describe selected participants and should not be interpreted as national life expectancies."
+  },
+  {
+    "id": "6a",
+    "title": "Age at menopause and baseline cardiometabolic disease patterns",
+    "header": [
+      "Cohort",
+      "Pattern",
+      "Cases, n",
+      "Controls, n",
+      "Basic OR (95% CI)",
+      "Adjusted OR (95% CI)",
+      "Adjusted P"
+    ],
+    "rows": [],
+    "note": "Odds ratios (ORs) are expressed per 10-year decrease in age at menopause. Both models used the same complete cases. Basic models included age, age squared and birth year. Adjusted models added education and ever smoking at the first reproductive-panel interview. Each comparison included women with exactly the listed pattern and the same disease-free controls within that cohort. We required at least 40 cases. CVD denotes cardiovascular disease, HTN hypertension and DM diabetes. P values are nominal. The initial interview could precede the first menopause report; these comparisons are therefore retrospective."
+  },
+  {
+    "id": "6b",
+    "title": "Restricted mean survival from age 60 by disease pattern",
+    "header": [
+      "Cohort",
+      "Pattern",
+      "Women, n",
+      "Deaths, n",
+      "RMST to 85 (95% CI)",
+      "Shortfall to 85 (95% CI)",
+      "RMST to 100 (95% CI)",
+      "Shortfall to 100 (95% CI)"
+    ],
+    "rows": [],
+    "note": "Restricted mean survival time (RMST) and shortfalls are in years conditional on reaching age 60. The reference group had none of the three conditions. Entry was at the later of the initial interview and the first qualifying menopause record. We included women aged 50–85 at entry and groups of at least 40 women. These descriptive projections included only attained age and pattern, with no adjustment for socioeconomic factors or smoking. They use a different population and reference group from Table 5. Paired differences use unrounded estimates and 1,000 participant bootstrap resamples. Projections beyond ages 97 in HRS and 94 in CHARLS rely entirely on extrapolation. CMD denotes cardiometabolic disease, CVD cardiovascular disease, HTN hypertension and DM diabetes."
+  },
+  {
+    "id": "S1",
+    "title": "Selection of baseline, trajectory and reproductive history samples",
+    "header": [
+      "Cohort",
+      "Panel",
+      "Valid FI",
+      "Baseline",
+      "Clusters",
+      "Mixture",
+      "Linked",
+      "Prior onset",
+      "Missing edu.",
+      "No smoking data",
+      "GEE"
+    ],
+    "rows": [],
+    "note": "Baseline eligibility required a valid frailty index (FI) and age >40 to 95 years. At ages 50–84, clustering required observations in three distinct 5-year age bands, and the mixture model required three visits. Among the 9,357 HRS, 4,297 ELSA and 8,176 CHARLS women with a first usable menopause age (Table 1), six, none and one, respectively, never had 10 assessed items. Linked women had a valid FI. Prior onset denotes menopause at ages 35–60 before the first FI assessment. Sequential exclusions for missing education and smoking left 7,399, 3,567 and 7,029 women. A further 19, two and zero women, respectively, lacked a valid FI at or after the report wave. GEE denotes generalised estimating equations. Dashes indicate unavailable data."
+  },
+  {
+    "id": "S2a",
+    "title": "Sensitivity analyses for continuous baseline frailty",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "SES n/events",
+      "SES HR (95% CI)",
+      "Reduced FI n/events",
+      "Reduced FI HR (95% CI)",
+      "Landmark n/events",
+      "Landmark HR (95% CI)"
+    ],
+    "rows": [],
+    "note": "Hazard ratios (HRs) are per 0.10 higher frailty index (FI). Socioeconomic status (SES) adjustment included education, partnership and wealth or income tertile. The reduced FI excluded heart disease, stroke, hypertension and diabetes. Landmark follow-up began at the first return visit among women still at risk. Each pair of counts gives women and events. CVD denotes cardiovascular disease."
+  },
+  {
+    "id": "S2b",
+    "title": "Frailty associations with documented negative baseline assessments",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Original n",
+      "Incomplete at baseline, n",
+      "Restricted n",
+      "Events, n",
+      "HR per 0.10 FI (95% CI)"
+    ],
+    "rows": [],
+    "note": "Original n is the risk set in Table 2. Incomplete denotes at least one missing baseline item for that outcome. The restricted analysis required a documented negative baseline assessment and a later assessable visit, with censoring at the last such visit. Cardiovascular disease (CVD) required two negative reports to establish absence or one positive report to establish disease. HR denotes hazard ratio and FI frailty index. The restricted MHAS CVD estimate rests on 17 events."
+  },
+  {
+    "id": "S3a",
+    "title": "Frailty clustering, agreement between methods and tests of unimodality",
+    "header": [
+      "Cohort",
+      "Women, n",
+      "Higher FI, n (%)",
+      "Silhouette",
+      "Bootstrap ARI, mean (SD)",
+      "Mixture groups",
+      "Between-method ARI",
+      "Dip",
+      "P for dip"
+    ],
+    "rows": [],
+    "note": "The adjusted Rand index (ARI) compares each two-group k-means solution with 100 bootstrap partitions and with a wave-level mixture model. All women in the clustering sample had a final-visit assignment. Mean silhouette width used symmetric root mean square distances across at least two shared age bands. Hartigan’s dip test used each woman’s mean age-standardised frailty index (FI) in the full clustering sample. Tied scores can affect this test. Visit-level classifications use the most likely component at the final observation. All k-means candidates are shown in the accompanying selection results."
+  },
+  {
+    "id": "S3b",
+    "title": "Cross-validated discrimination of continuous and median-split frailty models",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Women, n",
+      "Events, n",
+      "AUC, cont.",
+      "AUC, split",
+      "ΔAUC",
+      "C, cont.",
+      "C, split",
+      "ΔC"
+    ],
+    "rows": [],
+    "note": "Each cohort and outcome used the same five event-stratified folds for both measures. Continuous frailty index (cont.) and FI above the training median (split) were compared within each method. Δ is continuous minus split before rounding. Logistic models included baseline age and estimated the area under the receiver operating characteristic curve (AUC) for any first record during follow-up. Harrell’s C used attained-age Cox models with delayed entry. We pooled counts of comparable pairs within held-out folds, omitting equal exit ages and giving half credit for equal risk scores. No tests of differences were performed. CVD denotes cardiovascular disease."
+  },
+  {
+    "id": "S4",
+    "title": "Nine-year incidence and competing-risk models",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Follow-up",
+      "Women / events / deaths",
+      "Lower FI, %",
+      "Higher FI, %",
+      "Cause-specific HR (95% CI)",
+      "Fine–Gray sHR (95% CI)"
+    ],
+    "rows": [],
+    "note": "Eligibility did not depend on menopause history. Counts give women, first diagnoses and competing deaths over full follow-up, in that order. Interview follow-up ended at the last assessment of the outcome. Extended follow-up also included later recorded deaths through 2020. ELSA death records covered only 2003–2012. Percentages are 9-year Aalen–Johansen estimates. Unadjusted models compared frailty index (FI) above the cohort median with FI at or below it. HR denotes hazard ratio, sHR subdistribution hazard ratio and CVD cardiovascular disease."
+  },
+  {
+    "id": "S5",
+    "title": "All-cause mortality by baseline cardiometabolic disease pattern",
+    "header": [
+      "Cohort",
+      "Pattern",
+      "Cases, n / deaths",
+      "Controls, n / deaths",
+      "Basic HR (95% CI)",
+      "Adjusted HR (95% CI)",
+      "Adjusted P"
+    ],
+    "rows": [],
+    "note": "Counts give women and deaths for each pattern and the shared disease-free reference. Attained-age Cox models used the same complete cases, with entry at the later of the initial interview and first qualifying menopause report. Basic models included birth year. Adjusted models added education and ever smoking at the initial interview. All seven patterns met the minimum of 30 women in each cohort. HR denotes hazard ratio, CVD cardiovascular disease, HTN hypertension and DM diabetes."
+  },
+  {
+    "id": "S6",
+    "title": "Age at menopause and first recorded disease by hysterectomy history",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Sample",
+      "Women, n",
+      "Events, n",
+      "Menopause <45 years, HR (95% CI)",
+      "Menopause ≥55 years, HR (95% CI)"
+    ],
+    "rows": [],
+    "note": "Both hazard ratios (HRs) compare with menopause at ages 45–54. Restricted analyses excluded women reporting hysterectomy in HRS and ELSA and retained women with unknown status. Models required menopause before baseline and used attained age with entry at the later of first FI and first qualifying menopause report, adjusting for birth year, education and baseline smoking. CVD denotes cardiovascular disease."
+  },
+  {
+    "id": "S7",
+    "title": "Sensitivity of the joint associations to adjustment and missing data",
+    "header": [
+      "Cohort",
+      "Outcome",
+      "Analysis",
+      "Women / events",
+      "Joint HR (95% CI)",
+      "RERI (95% CI)",
+      "Interaction P"
+    ],
+    "rows": [],
+    "note": "The joint hazard ratio (HR) compares early menopause with higher FI against menopause at ages 45–60 with lower FI. Each row changes one feature of Table 4a. Wealth rank includes a missingness indicator when needed; the observed-wealth analysis is restricted to women with complete wealth data. In the smoking analyses, all missing responses were assigned either to never smoking or to ever smoking. The final CVD analysis required heart disease and stroke status at entry; all HRS and ELSA participants met this criterion. RERI denotes relative excess risk due to interaction on the HR scale. P is from the two-sided multiplicative-interaction test."
+  },
+  {
+    "id": "S8",
+    "title": "Exploratory associations of menopausal timing, frailty and mortality",
+    "header": [
+      "Estimate",
+      "HRS (95% CI)",
+      "CHARLS (95% CI)"
+    ],
+    "rows": [
+      [
+        "FI difference per 10 years earlier menopause (a)",
+        "",
+        ""
+      ],
+      [
+        "Log HR per 1.0 FI unit (b)",
+        "",
+        ""
+      ],
+      [
+        "Coefficient product (a × b)",
+        "",
+        ""
+      ],
+      [
+        "Menopause HR without FI",
+        "",
+        ""
+      ],
+      [
+        "Menopause HR with FI",
+        "",
+        ""
+      ],
+      [
+        "HR per 0.10 higher FI",
+        "",
+        ""
+      ]
+    ],
+    "note": "The analyses included 6,890 women with 1,800 deaths in HRS and 7,015 women with 734 deaths in CHARLS. Menopause hazard ratios (HRs) are expressed per 10-year decrease in age at menopause. All models adjusted for birth year, education and baseline ever smoking. The linear model for the frailty index (FI) additionally included age at first FI. The Cox models used attained age with entry at the later of first FI and first qualifying menopause record. The product is on the log-hazard scale and has no causal interpretation. Intervals use the 2.5th and 97.5th percentiles of 1,000 paired participant bootstrap samples."
+  },
+  {
+    "id": "S9",
+    "title": "Restricted survival by reporting rule and standardisation",
+    "header": [
+      "Cohort",
+      "Reporting rule and model",
+      "Women / deaths",
+      "Reference RMST",
+      "Early, lower FI",
+      "Later, higher FI",
+      "Early, higher FI"
+    ],
+    "rows": [],
+    "note": "Values are years from age 60 to 85. The reference group had menopause at ages 45–60 and lower frailty index (FI). The last three columns show shortfalls from that group. “First” uses the first qualifying report; “reconciled” allows later reports to change eligibility or exposure. Age-specific standardisation uses the birth years at risk at each age (Table 5), whereas fixed standardisation retains individual covariate profiles. KM denotes unadjusted Kaplan–Meier estimates. “Months” uses HRS interview, birth and death months with fixed profiles. Intervals use 1,000 paired resamples. Under annual dating, both HRS rules included 4,492 women (1,433 deaths); 2,398 (367 deaths) met only the first-report definition, and 44 (4 deaths) met only the reconciled definition. The corresponding CHARLS counts were 6,902 (723 deaths), 113 (11 deaths) and zero."
+  },
+  {
+    "id": "S10",
+    "title": "Cardiovascular disease by menopause reporting rule and age consistency",
+    "header": [
+      "Cohort",
+      "Analysis",
+      "Women / events",
+      "Early, lower FI",
+      "Later, higher FI",
+      "Early, higher FI",
+      "Interaction P"
+    ],
+    "rows": [],
+    "note": "Hazard ratios (95% CI) use menopause at ages 45–60 and lower frailty index (FI) as the reference. Early menopause denotes ages 35–44. All analyses began at the later of the first FI assessment and first qualifying menopause report, excluded CVD recorded through entry and adjusted for birth year, education and ever smoking. The first-report analysis reproduces Table 4a; the reconciled analysis uses histories checked across waves. The age check excludes non-increasing ages or discrepancies greater than two years between age plus birth year and survey year through exit. The report check excludes two HRS women whose reported menopause age exceeded their nominal age at first report by one year. Both checks use the first report. P tests multiplicative interaction."
+  },
+  {
+    "id": "S11",
+    "title": "Coexisting cardiovascular disease, hypertension and diabetes by reporting rule",
+    "header": [
+      "Cohort",
+      "Measure",
+      "First, n",
+      "First, estimate (95% CI)",
+      "Reconciled, n",
+      "Reconciled, estimate (95% CI)"
+    ],
+    "rows": [],
+    "note": "First uses the earliest usable menopause report. Reconciled uses the age after cross-wave checks. Paired counts give women with all three conditions and women with none, respectively. Single counts describe the named group. The adjusted prevalence odds ratio (OR) is per 10 years earlier menopause (Table 6a). The adjusted mortality hazard ratio (HR) compares all three conditions with none (Supplementary Table S5). Restricted mean survival time (RMST) is in years from age 60 to 85. Shortfalls are relative to no cardiometabolic disease (CMD) from age 60 to the stated age. These descriptive projections use age and disease pattern only (Table 6b). Estimates under the two reporting rules share participants. The intervals apply to each estimate separately."
+  }
+]

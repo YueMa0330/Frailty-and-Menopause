@@ -1,0 +1,11 @@
+cohort,subset,n,deaths,median_FI,median_age
+HRS,common,4492,1433,0.1304347826086956,66.0
+HRS,first_only,2398,367,0.0909090909090909,63.0
+HRS,first_only_no_reconciled_age,2363,362,0.0909090909090909,64.0
+HRS,first_only_other_age,35,5,0.0869565217391304,56.0
+HRS,reconciled_only,44,4,0.0869565217391304,57.0
+CHARLS,common,6902,723,0.1,61.0
+CHARLS,first_only,113,11,0.0952380952380952,63.0
+CHARLS,first_only_no_reconciled_age,51,1,0.0952380952380952,62.0
+CHARLS,first_only_other_age,62,10,0.1428571428571428,63.5
+CHARLS,reconciled_only,0,0,,
