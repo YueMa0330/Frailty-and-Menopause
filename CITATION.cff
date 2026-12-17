@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this version of the analysis code if you use it."
+type: software
+title: "Analysis code for baseline frailty, age at menopause, and cardiometabolic outcomes among women in six ageing cohorts"
+authors:
+  - family-names: "Ma"
+    given-names: "Yue"
+version: "1.0.0"
+license: MIT
+abstract: >-
+  Python and R code for analyses of baseline frailty, age at menopause,
+  cardiometabolic disease and mortality in six ageing cohorts. Aggregate
+  estimates are included for reproducing the figures and tables. Refitting
+  the statistical models requires separately obtained study panels.
+keywords:
+  - frailty index
+  - menopause
+  - cardiovascular disease
+  - multimorbidity
+  - survival analysis
+  - cohort studies
