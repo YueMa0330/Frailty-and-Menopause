@@ -1,0 +1,200 @@
+{
+  "derived/multicohort_fi_panel_v4.csv": [
+    "cohort",
+    "pid",
+    "wave_std",
+    "agey_std",
+    "fi",
+    "n_def",
+    "shlt_def",
+    "walkra_def",
+    "dressa_def",
+    "batha_def",
+    "eata_def",
+    "beda_def",
+    "toilta_def",
+    "moneya_def",
+    "medsa_def",
+    "shopa_def",
+    "mealsa_def",
+    "climsa_def",
+    "chaira_def",
+    "lifta_def",
+    "stoopa_def",
+    "hibpe_def",
+    "diabe_def",
+    "hearte_def",
+    "stroke_def",
+    "cancre_def",
+    "lunge_def",
+    "arthre_def",
+    "psyche_def"
+  ],
+  "derived/multicohort_fi_panel_v5_with_charls_w6.csv": [
+    "cohort",
+    "pid",
+    "wave_std",
+    "agey_std",
+    "fi",
+    "hearte_def",
+    "stroke_def",
+    "diabe_def"
+  ],
+  "derived/hrs_menopause_raw_core_reports_v1.csv": [
+    "id",
+    "wave",
+    "exact_age_usable_natural"
+  ],
+  "derived/hrs_menopause_raw_core_person_v1.csv": [
+    "id",
+    "direct_age_first_wave",
+    "raw_age_primary"
+  ],
+  "derived/elsa_menopause_raw_reports_v2.csv": [
+    "id",
+    "source_wave",
+    "natural_age_candidate"
+  ],
+  "derived/elsa_menopause_raw_join_v2.csv": [
+    "id",
+    "menopause_source_waves",
+    "menopause_age_raw"
+  ],
+  "derived/charls_menopause_wave_raw_join.csv": [
+    "id_charls",
+    "wave",
+    "menopause_age_candidate",
+    "menopause_age_candidate_source"
+  ],
+  "derived/charls_menopause_person_reconciled_v2.csv": [
+    "id",
+    "menopause_source_wave",
+    "menopause_age_raw"
+  ],
+  "submission/release_v9/results/cmm_baseline.csv.gz": [
+    "cohort",
+    "id",
+    "birth_year",
+    "education",
+    "menopause_age",
+    "age_death",
+    "death_year",
+    "wave",
+    "year",
+    "age"
+  ],
+  "submission/release_v9/results/sociodem_person.csv.gz": [
+    "cohort",
+    "id",
+    "edu",
+    "partnered",
+    "wealth_t3"
+  ],
+  "submission/release_v9/results/fi_gbtm_assignments.csv": [
+    "cohort",
+    "pid",
+    "group",
+    "post_max"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_stability.csv": [
+    "cohort",
+    "n_persons",
+    "bootstrap_ARI_mean",
+    "silhouette"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_features.csv": [
+    "cohort",
+    "pid",
+    "cluster_rank",
+    "zmean"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_cohort_means.csv": [
+    "age_bin",
+    "mean",
+    "cohort"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_density.csv": [
+    "cohort",
+    "z",
+    "density"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_profiles.csv": [
+    "age_bin",
+    "mean",
+    "se",
+    "cohort",
+    "cluster_rank"
+  ],
+  "submission/release_v9/results/cluster_kmeans_v9_summary.csv": [
+    "cohort",
+    "bootstrap_ARI_mean",
+    "bootstrap_ARI_sd",
+    "cluster_rank",
+    "cluster_share",
+    "mean_fi60",
+    "se_fi60",
+    "cohort_n"
+  ],
+  "submission/release_v9/results/fi_gbtm_curves.csv": [
+    "cohort",
+    "group",
+    "t",
+    "fitted"
+  ],
+  "submission/release_v9/results/fi_gbtm_fit.csv": [
+    "cohort",
+    "k",
+    "n_people",
+    "selected"
+  ],
+  "waves/hrs.csv": [
+    "wave",
+    "ragender",
+    "rabyear",
+    "radyear",
+    "hearte",
+    "stroke",
+    "diabe",
+    "hibpe",
+    "smokev",
+    "smoken",
+    "hhidpn",
+    "ragey_m",
+    "raedyrs",
+    "atotb",
+    "hystere"
+  ],
+  "waves/elsa.csv": [
+    "wave",
+    "ragender",
+    "rabyear",
+    "radyear",
+    "hearte",
+    "stroke",
+    "diabe",
+    "hibpe",
+    "smokev",
+    "smoken",
+    "idauniqc",
+    "agey",
+    "raedyrs_e",
+    "hatotb",
+    "hystere"
+  ],
+  "waves/charls.csv": [
+    "wave",
+    "ragender",
+    "rabyear",
+    "radyear",
+    "hearte",
+    "stroke",
+    "diabe",
+    "hibpe",
+    "smokev",
+    "smoken",
+    "ID",
+    "age",
+    "raeduc_c",
+    "hatotfa"
+  ]
+}
