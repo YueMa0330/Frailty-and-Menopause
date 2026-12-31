@@ -1,0 +1,6 @@
+cohort,sample,n_women,n_rows,n_single,n_multiple,n_unknown_hyst,n_known_hyst,n_wave6_charls
+HRS,all,7380,32008,1056,6324,4682,151,0
+HRS,known_no_hysterectomy,7229,31439,1025,6204,4682,0,0
+ELSA,all,3565,14934,559,3006,2496,39,0
+ELSA,known_no_hysterectomy,3526,14775,552,2974,2496,0,0
+CHARLS,all,7029,32564,435,6594,7029,0,5067

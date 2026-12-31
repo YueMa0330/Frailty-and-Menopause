@@ -1,0 +1,10 @@
+cohort,outcome,n_initial,n_prior,n_prior_only_outside_eligible_fi,n_no_later_visit,n_nonpositive_time,n_nonincrease,n_year_discrepancy,n_bad_age,n,events,person_years,n_report_wave_after_fi,n_entry_age_delayed
+HRS,cvd,7399,1504,1,754,2,17,0,17,5139,979,36972.0,3589,3859
+HRS,stroke,7399,465,1,970,2,18,0,18,5962,415,44824.0,4277,4565
+HRS,diabetes,7399,1491,0,795,3,12,0,12,5110,650,37259.0,3693,3949
+ELSA,cvd,3567,617,0,444,6,43,37,45,2500,408,18173.0,1651,1812
+ELSA,stroke,3567,134,0,529,11,70,54,72,2893,114,21785.0,1972,2152
+ELSA,diabetes,3567,294,0,508,13,63,47,65,2752,160,20558.0,1866,2040
+CHARLS,cvd,7029,1308,0,307,16,197,102,235,5398,1572,41811.0,664,664
+CHARLS,stroke,7029,178,0,420,22,278,165,343,6409,531,53742.0,847,847
+CHARLS,diabetes,7029,601,0,380,19,250,142,305,6029,1002,48647.0,753,753
