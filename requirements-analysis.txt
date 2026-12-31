@@ -1,0 +1,8 @@
+-r requirements.txt
+scipy==1.18.1
+patsy==1.0.3
+statsmodels==0.15.0
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+lifelines==0.30.3
+diptest==0.12.0
